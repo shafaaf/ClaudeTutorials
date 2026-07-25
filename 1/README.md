@@ -1,5 +1,7 @@
 # Demo Notes API
 
+Tutorial from: https://www.baeldung.com/spring-boot-rest-api
+
 A minimal Spring Boot REST API for managing notes. Notes are stored in memory
 (a `ConcurrentHashMap`), so data resets every time the app restarts — there is
 no database.
