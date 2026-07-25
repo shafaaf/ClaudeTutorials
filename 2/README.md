@@ -1,5 +1,9 @@
 # Office Chores
 
+Done from: https://www.youtube.com/watch?v=eMZmDH3T2bY
+Notes: https://docs.google.com/document/d/121dFvASh8Xd8rR_YKXWJ2arWKqMQvo2AOR9lKFxRMIg/edit?usp=sharing
+
+
 A lightweight chore-management app for the office: an Outlook-style calendar of chores, recurring schedules, chore assignment, and categories.
 
 ## Features
