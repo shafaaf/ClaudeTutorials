@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw -q clean package -DskipTests)",
+      "Bash(lsof -i :8080 -sTCP:LISTEN)",
+      "Read(//private/tmp/**)",
+      "Bash(git mv *)",
+      "Bash(mv src/main/java/com/example/demo/notes/Note.java src/main/java/com/example/demo/notes/Notes.java)",
+      "Bash(git -C /Users/shossain/Desktop/claude_code_tutorials/1/demo status)",
+      "Bash(xargs -I{} sh -c 'echo \"--- {} ---\"; cat {}')"
+    ]
+  }
+}
