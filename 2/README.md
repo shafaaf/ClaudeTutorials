@@ -1,8 +1,8 @@
 # Office Chores
 
+#### Claude Code Tutorial for Beginners by Kevin Stratvert
 Done from: https://www.youtube.com/watch?v=eMZmDH3T2bY
 Notes: https://docs.google.com/document/d/121dFvASh8Xd8rR_YKXWJ2arWKqMQvo2AOR9lKFxRMIg/edit?usp=sharing
-
 
 A lightweight chore-management app for the office: an Outlook-style calendar of chores, recurring schedules, chore assignment, and categories.
 
@@ -19,7 +19,12 @@ A lightweight chore-management app for the office: an Outlook-style calendar of 
 
 ## Data & storage
 
-This is a toy/demo app with **no backend and no persistence**. All data lives in memory for the current browser tab and resets to the same placeholder data (a few team members, categories, and chores) every time the page loads or reloads.
+This app has **no backend** — all data (chores, team members, categories, completions) is stored in the browser's `localStorage`, so it persists across reloads and stays in sync across tabs/windows of the same browser (open two tabs and a change in one appears in the other). It does not sync across different browsers or computers.
+
+The first time you load the app (nothing saved yet), it's seeded with placeholder data: a few team members, the default categories, and a handful of chores. Two buttons in the header manage this data:
+
+- **Reset** — removes any chores, team members, or categories you've added, but keeps the original built-in demo data
+- **Clear all** — wipes everything, including the built-in demo data
 
 ## Running locally
 
@@ -47,14 +52,18 @@ npm run lint     # lint the codebase
 src/
   types.ts               # Chore, TeamMember, Category, Recurrence, etc.
   lib/
-    seedData.ts           # placeholder team members/categories/chores loaded on startup
+    storage.ts             # localStorage-backed state hook, synced across tabs
+    seedData.ts           # placeholder team members/categories/chores used on first load
     defaultCategories.ts   # default category list (Work, Personal, Family, Maintenance)
     recurrence.ts          # expands a chore's recurrence rule into concrete dates
     colors.ts              # color palette for team members/categories
   components/
     CalendarView.tsx       # FullCalendar wrapper
     ChoreFormModal.tsx     # add/edit chore form
+    AddMemberModal.tsx      # add-team-member form
+    AddCategoryModal.tsx    # add-category form
+    ConfirmDialog.tsx       # generic confirm/cancel modal (used by Reset, Clear all)
     Sidebar.tsx             # team members + categories, with filtering
-    Header.tsx             # top bar: title, add chore
+    Header.tsx             # top bar: title, Reset/Clear all, add member/category/chore
   App.tsx                  # top-level state and wiring
 ```

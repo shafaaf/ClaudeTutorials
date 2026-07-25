@@ -2,12 +2,16 @@ export type TeamMember = {
   id: string;
   name: string;
   color: string;
+  /** True for built-in demo members; used by "Reset" to know what to keep. */
+  isPreset: boolean;
 };
 
 export type Category = {
   id: string;
   name: string;
   color: string;
+  /** True for built-in demo categories; used by "Reset" to know what to keep. */
+  isPreset: boolean;
 };
 
 export type RecurrenceFreq = 'daily' | 'weekly' | 'monthly';
@@ -35,6 +39,8 @@ export type Chore = {
   startTime?: string;
   endTime?: string;
   recurrence: Recurrence | null;
+  /** True for built-in demo chores; used by "Reset" to know what to keep. */
+  isPreset: boolean;
 };
 
 /** A single concrete calendar occurrence expanded from a Chore. */

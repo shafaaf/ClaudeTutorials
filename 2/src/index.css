@@ -116,6 +116,12 @@ body {
   margin: 0;
 }
 
+.header-left {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .header-actions {
   display: flex;
   gap: 0.5rem;
@@ -189,6 +195,11 @@ textarea {
 
 .modal h2 {
   margin: 0 0 0.25rem;
+}
+
+.modal p {
+  margin: 0;
+  color: #444;
 }
 
 .modal label {
@@ -347,5 +358,9 @@ textarea {
 
   .member-list li {
     border-color: #2c313a;
+  }
+
+  .modal p {
+    color: #b3b8c2;
   }
 }

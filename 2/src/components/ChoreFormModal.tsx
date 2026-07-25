@@ -72,6 +72,7 @@ export function ChoreFormModal({
       startTime: allDay ? undefined : startTime,
       endTime: allDay ? undefined : endTime || undefined,
       recurrence,
+      isPreset: chore?.isPreset ?? false,
     });
   }
 

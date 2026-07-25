@@ -8,6 +8,7 @@ function baseChore(overrides: Partial<Chore>): Chore {
     title: 'Test chore',
     assigneeId: null,
     categoryId: null,
+    isPreset: false,
     startDate: '2026-03-01',
     recurrence: null,
     ...overrides,
