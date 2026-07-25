@@ -5,6 +5,8 @@ https://www.youtube.com/watch?v=ujHXnlSVheI
 
 A small-team project-management app: create projects, add tasks with a title, description, assignee, due date, and priority, and track them on a Kanban board — drag tasks between To Do, In Progress, and Done.
 
+**Live demo:** https://claude.ai/code/artifact/82e162d0-e169-4640-a83f-d8da5bb88140
+
 ## Features
 
 - **Projects** — create multiple projects and switch between them from the sidebar; each has its own board
