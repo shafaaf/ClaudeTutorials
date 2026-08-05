@@ -254,6 +254,7 @@ Every number that shapes behaviour lives as a named constant, not a literal. Cha
 - **The model sometimes returns an array-shaped field as a JSON *string*.** `.slice(0, 4)` silently succeeds on a string and `.filter` then throws. `asArray()` in `llm.js` normalises this at the source — don't bypass it.
 - **PBS's own RSS is malformed** (FeedBurner mirror used instead); **WSJ's markets feed is dead** since Jan 2025 and is deliberately excluded.
 - **Yahoo's `meta.chartPreviousClose` is not yesterday's close** over a multi-day range — it's the close before the whole range, which once reported a weekly move as a daily one (MSFT +21.75% instead of +3.02%). `priorClose` is derived from the `indicators.quote[0].close` series instead.
+- **The launchd job and a manually-started server fight over port 3000.** `com.shafaaf.dashboard` runs continuously in the background (see Open items) with `KeepAlive`. Starting a second instance by hand (`npm start`/`npm run dev`) — including for local testing — throws `EADDRINUSE`, and because `KeepAlive` only restarts on a *successful* exit, launchd will not quietly recover; check `launchctl list | grep dashboard` and `~/Library/Logs/dashboard/error.log` before assuming a crash is your code. Stop the running job first (`launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.shafaaf.dashboard.plist`) before starting another copy, and reload it (`launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.shafaaf.dashboard.plist`) when done.
 
 ## Verifying a change
 
@@ -270,8 +271,7 @@ Claims about this project have been wrong before in both directions — a bug re
 
 ## Open items
 
-- **launchd autostart is blocked.** The project sits under `~/Desktop`, which macOS TCC protects; a LaunchAgent has no TCC identity, so reading file *contents* there hangs before `app.listen` (listing succeeds, which makes it look fine). Chosen fix: a private node copy at `~/Library/Application Support/dashboard/node` granted Full Disk Access. **The grant follows the exact binary — re-copy and re-approve after any Node upgrade**, or autostart breaks silently. Until granted, the server only runs when started by hand.
 - **Google consent screen is in Testing mode**, so refresh tokens expire every 7 days. Fix is Publish app (no review needed for these scopes). Symptom when it lapses: calendar and mail go empty while the news sections keep working — re-run `npm run auth`.
 - `brief.html` is kept as the visual reference for the port. Archive it once you're happy with the React version.
 
-Done, recorded so nobody re-raises them: the plaintext `temp` credentials file has been deleted, and the Anthropic key was rotated after the leak described in `CLAUDE.md`.
+Done, recorded so nobody re-raises them: the plaintext `temp` credentials file has been deleted, and the Anthropic key was rotated after the leak described in `CLAUDE.md`. **launchd autostart works** — running as `com.shafaaf.dashboard` (`RunAtLoad` + `KeepAlive`) via the private node copy at `~/Library/Application Support/dashboard/node`, granted Full Disk Access. **That grant follows the exact binary — re-copy and re-approve after any Node upgrade**, or autostart breaks silently. See the port-conflict gotcha above before starting a second instance by hand.
