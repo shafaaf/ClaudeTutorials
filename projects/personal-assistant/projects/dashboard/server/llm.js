@@ -278,8 +278,17 @@ const ATTENTION_SCHEMA = {
           },
           title: { type: 'string', description: 'Short human label, usually the subject plus who it is with.' },
           sentence: { type: 'string', description: 'One sentence: who, and the concrete ask or what is being waited on.' },
+          priority: {
+            type: 'string',
+            enum: ['high', 'medium', 'low'],
+            description:
+              'Weigh time-sensitivity and consequence over dollar value — a routine transactional email ' +
+              'is not high just because money is mentioned. But let a concrete dollar amount above the ' +
+              "README's threshold raise an otherwise-routine item to medium/high. Only meaningful for " +
+              'waiting_on_you / waiting_on_them verdicts; still return something reasonable for resolved/ignore.',
+          },
         },
-        required: ['threadId', 'verdict', 'title', 'sentence'],
+        required: ['threadId', 'verdict', 'title', 'sentence', 'priority'],
       },
     },
     milestones: {

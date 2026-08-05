@@ -112,6 +112,43 @@ app.delete('/api/tasks/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
+/* ------------------------------------------------------- attention dismiss */
+// Manual removal from Needs Attention (Task 5b). Same ledger shape as
+// automatic resolution, just a different `why` tag — see refresh.js's
+// applyArchivedDismissals for the automatic (Gmail-archive) counterpart.
+
+app.post('/api/attention/threads/:threadId/dismiss', async (req, res) => {
+  const { threadId } = req.params;
+  let found = false;
+  await cache.update((state) => {
+    const known = state.attention.threads[threadId];
+    if (!known) return;
+    found = true;
+    delete state.attention.threads[threadId];
+    state.attention.resolved[threadId] = {
+      at: new Date().toISOString(), fingerprint: known.fingerprint, why: 'user_dismissed',
+    };
+  });
+  if (!found) return res.status(404).json({ ok: false, error: 'no such tracked thread' });
+  res.json({ ok: true });
+});
+
+app.post('/api/attention/milestones/dismiss', async (req, res) => {
+  const href = String(req.body?.href || '').trim();
+  if (!href) return res.status(400).json({ ok: false, error: 'href is required' });
+
+  await cache.update((state) => {
+    const list = state.attention.dismissedMilestones || [];
+    if (!list.includes(href)) list.push(href);
+    // Bounded like other unbounded-growth lists in cache.js (e.g. seenUrls) —
+    // milestones don't need a TTL since they age out of the 14-day lookahead
+    // window on their own, but the dismissed-href list itself shouldn't grow
+    // forever.
+    state.attention.dismissedMilestones = list.slice(-100);
+  });
+  res.json({ ok: true });
+});
+
 app.get('/api/health', (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
 
 // Built frontend. In dev, Vite serves on its own port and proxies /api here.

@@ -31,6 +31,11 @@ const THREAD_TTL_DAYS = 30;
 // own tasks are capped separately — they aren't competing for the same space.
 const MAX_EMAIL_ITEMS = 10;
 
+// Sort rank for the priority tier the model assigns each thread (llm.js
+// ATTENTION_SCHEMA). Higher sorts first. An item with no priority (e.g. cached
+// from before this field existed) ranks below "low" until its next verdict.
+const PRIORITY_RANK = { high: 3, medium: 2, low: 1 };
+
 function emptyState() {
   return {
     version: 2,
@@ -45,6 +50,7 @@ function emptyState() {
       threads: {},             // threadId -> { fingerprint, group, title, href, sentence, ... }
       milestones: [],          // important upcoming calendar events
       resolved: {},            // threadId -> ISO date; kept so a wrong call is auditable
+      dismissedMilestones: [], // hrefs the user manually dismissed; no TTL needed, events age out of the 14-day window naturally
       updatedAt: null,
     },
 
@@ -219,21 +225,28 @@ function pruneAttention(state, now = new Date()) {
   return dropped;
 }
 
-// Newest first, capped. The cap is applied across both email groups together,
-// then split — so one busy group can't silently crowd the other out, but the
-// card also can't run away in length.
+// Highest priority tier first, newest activity as the tiebreak, capped. The
+// cap is applied across both email groups together, then split — so one busy
+// group can't silently crowd the other out, but the card also can't run away
+// in length. Priority ordering happens before the cap so a high-priority item
+// can't be pushed out by a pile of low-priority ones with more recent activity.
 function buildAttentionView(state) {
   const tracked = state.attention?.threads || {};
+  const dismissedMilestones = new Set(state.attention?.dismissedMilestones || []);
 
   const items = Object.entries(tracked)
     .map(([threadId, t]) => ({ threadId, ...t }))
-    .sort((a, b) => String(b.lastActivityAt || '').localeCompare(String(a.lastActivityAt || '')))
+    .sort((a, b) => {
+      const byPriority = (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+      if (byPriority) return byPriority;
+      return String(b.lastActivityAt || '').localeCompare(String(a.lastActivityAt || ''));
+    })
     .slice(0, MAX_EMAIL_ITEMS);
 
   return {
     waitingOnYou: items.filter((t) => t.group === 'waiting_on_you'),
     waitingOnThem: items.filter((t) => t.group === 'waiting_on_them'),
-    milestones: state.attention?.milestones || [],
+    milestones: (state.attention?.milestones || []).filter((m) => !dismissedMilestones.has(m.href)),
     stale: Boolean(state.attention?.stale),
     updatedAt: state.attention?.updatedAt || null,
     trackedCount: Object.keys(tracked).length,

@@ -176,4 +176,32 @@ async function fetchMail({ since = null } = {}) {
   return { threads, mode, query: clause };
 }
 
-module.exports = { fetchMail, buildWindow, BACKFILL_DAYS, OVERLAP_DAYS };
+// Checks whether tracked threads are still sitting in the inbox. `in:inbox`
+// stops matching a thread the moment it's archived, so a thread that just
+// disappears from a fetch is ambiguous on its own — it could mean archived,
+// or it could mean simply no message in-window. This makes the check
+// explicit with a cheap minimal-format read (labelIds only, no bodies).
+async function checkArchived(gmail, threadIds) {
+  const results = [];
+  for (const id of threadIds) {
+    try {
+      const { data } = await gmail.users.threads.get({ userId: 'me', id, format: 'minimal' });
+      const stillInInbox = (data.messages || []).some((m) => (m.labelIds || []).includes('INBOX'));
+      results.push({ threadId: id, archived: !stillInInbox });
+    } catch (err) {
+      // A 404 means the thread itself is gone (deleted) — treat that as
+      // archived too. Any other failure (rate limit, network) is left alone
+      // rather than guessed at, so a hiccup can't silently drop tracking.
+      const status = err?.code || err?.response?.status;
+      if (status === 404) {
+        results.push({ threadId: id, archived: true });
+      } else {
+        console.error(`[gmail] archive check for thread ${id} failed: ${err.message}`);
+        results.push({ threadId: id, archived: false });
+      }
+    }
+  }
+  return results;
+}
+
+module.exports = { fetchMail, checkArchived, buildWindow, BACKFILL_DAYS, OVERLAP_DAYS };

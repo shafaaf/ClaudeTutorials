@@ -8,12 +8,27 @@
 
 const cache = require('./cache');
 const { fetchCalendar, fetchUpcoming } = require('./fetch/calendar');
-const { fetchMail } = require('./fetch/gmail');
+const { fetchMail, checkArchived } = require('./fetch/gmail');
 const { fetchNews } = require('./fetch/news');
 const { fetchMarkets } = require('./fetch/markets');
+const { getClients } = require('./lib/google');
 const { generateSection, generateAttention } = require('./llm');
 
 const UPCOMING_DAYS = 14;
+
+// Task 5a: a thread that's been archived out of the inbox stops matching
+// `in:inbox ${clause}` in fetch/gmail.js and would otherwise just sit stale in
+// the tracker until the 30-day TTL. Delete it and record it in the resolved
+// ledger the same way a model-judged resolution is recorded, just with a
+// different `why` tag so the two are distinguishable on audit.
+function applyArchivedDismissals(state, archivedIds, now) {
+  for (const id of archivedIds) {
+    const known = state.attention.threads[id];
+    if (!known) continue;
+    delete state.attention.threads[id];
+    state.attention.resolved[id] = { at: now, fingerprint: known.fingerprint, why: 'archived_in_gmail' };
+  }
+}
 
 /* ------------------------------------------------------------- calendar */
 
@@ -45,6 +60,29 @@ async function refreshAttention() {
     fetchUpcoming(UPCOMING_DAYS),
   ]);
 
+  const byId = new Map(mail.threads.map((t) => [t.threadId, t]));
+
+  // Only inbox-sourced tracked threads are checked — one that started
+  // outbound-only was never expected to match `in:inbox`, so its absence from
+  // this run's fetch means nothing about whether it was archived.
+  const trackedThreads = before.attention?.threads || {};
+  const maybeArchived = Object.entries(trackedThreads)
+    .filter(([id, t]) => t.source === 'inbox' && !byId.has(id))
+    .map(([id]) => id);
+
+  let archivedIds = new Set();
+  if (maybeArchived.length) {
+    try {
+      const { gmail } = getClients();
+      const results = await checkArchived(gmail, maybeArchived);
+      archivedIds = new Set(results.filter((r) => r.archived).map((r) => r.threadId));
+    } catch (err) {
+      // Not fatal — worst case an archived thread waits for the 30-day TTL
+      // instead of being dismissed immediately.
+      console.error(`[attention] archive check skipped: ${err.message}`);
+    }
+  }
+
   const plan = cache.planAttentionWork(before, mail.threads);
 
   // Milestones are cheap to re-pick but still cost a model call, so only pay
@@ -54,12 +92,14 @@ async function refreshAttention() {
 
   if (!needLLM) {
     await cache.update((state) => {
-      state.attention.lastSyncAt = new Date().toISOString();
+      const now = new Date().toISOString();
+      applyArchivedDismissals(state, archivedIds, now);
+      state.attention.lastSyncAt = now;
     });
     return {
       ok: true, mode: mail.mode, query: mail.query,
       changed: 0, unchanged: plan.unchanged.length,
-      added: 0, resolved: 0, llmCalls: 0,
+      added: 0, resolved: 0, archived: archivedIds.size, llmCalls: 0,
       reason: 'no threads changed',
     };
   }
@@ -78,13 +118,14 @@ async function refreshAttention() {
     };
   }
 
-  const byId = new Map(mail.threads.map((t) => [t.threadId, t]));
   let added = 0;
   let resolvedCount = 0;
 
   await cache.update((state) => {
     const now = new Date().toISOString();
     const tracked = state.attention.threads;
+
+    applyArchivedDismissals(state, archivedIds, now);
 
     for (const verdict of out.threads) {
       const source = byId.get(verdict.threadId);
@@ -107,7 +148,9 @@ async function refreshAttention() {
         group: verdict.verdict,
         title: verdict.title,
         sentence: verdict.sentence,
+        priority: verdict.priority,
         href: source.href,
+        source: source.source,
         lastActivityAt: source.lastActivityAt,
         firstSeenAt: tracked[verdict.threadId]?.firstSeenAt || now,
       };
@@ -142,7 +185,7 @@ async function refreshAttention() {
   return {
     ok: true, mode: mail.mode, query: mail.query,
     changed: plan.changed.length, unchanged: plan.unchanged.length,
-    added, resolved: resolvedCount,
+    added, resolved: resolvedCount, archived: archivedIds.size,
     milestones: out.milestones.length,
     llmCalls: out.calls || 1,
   };
