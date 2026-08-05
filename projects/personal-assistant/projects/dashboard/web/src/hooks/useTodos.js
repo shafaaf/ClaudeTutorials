@@ -9,13 +9,19 @@ export const TODOS = [
   { id: 'supplements', label: 'Supplements' },
   { id: 'hair-routine', label: 'Hair routine' },
   { id: 'five-daily-prayers', label: '5 daily prayers' },
-  { id: 'creatine', label: 'Take creatine' },
+  { id: 'football-dribbling', label: 'Football dribbling' },
   { id: 'protein-shake', label: 'Take protein shake' },
 ];
 
+// Shift the instant back 6h before formatting the day-key, so the list resets
+// at 6am Toronto time instead of midnight. Cosmetic edge case: on the two
+// DST-transition days a year this becomes an effective 5am/7am reset,
+// self-correcting the next day — same as the old midnight version already
+// didn't special-case DST.
 const dateKey = () =>
   'dashboard-todos-' +
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' })
+    .format(new Date(Date.now() - 6 * 3600 * 1000));
 
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }

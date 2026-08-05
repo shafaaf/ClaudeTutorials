@@ -63,6 +63,26 @@ export default function App() {
 
   const deleteTask = useCallback((id) => mutateTask(`/${id}`, { method: 'DELETE' }), [mutateTask]);
 
+  // Manual dismiss for Needs Attention rows. Threads and milestones live under
+  // different routes/payload shapes, so branch on kind rather than trying to
+  // force one endpoint to handle both.
+  const dismissAttentionItem = useCallback(async (kind, idOrHref) => {
+    try {
+      if (kind === 'thread') {
+        await fetch(`/api/attention/threads/${encodeURIComponent(idOrHref)}/dismiss`, { method: 'POST' });
+      } else {
+        await fetch('/api/attention/milestones/dismiss', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ href: idOrHref }),
+        });
+      }
+      await load();
+    } catch (err) {
+      setError(err.message);
+    }
+  }, [load]);
+
   // Poll the cached state so a tab left open picks up whatever the cron wrote.
   // This only reads server-side cache — no Google call, no Claude call, no cost —
   // so it is safe to run often. Skipped while the tab is hidden.
@@ -102,13 +122,6 @@ export default function App() {
           <Clock />
           <div className="headline">{headline(state)}</div>
         </div>
-        <button className="add-task-btn" type="button" onClick={() => setAddOpen(true)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          Add task
-        </button>
       </div>
 
       <RefreshBar state={state} onRefreshed={load} />
@@ -155,6 +168,8 @@ export default function App() {
           tasks={state.manualTasks}
           onToggleTask={toggleTask}
           onDeleteTask={deleteTask}
+          onAddTask={() => setAddOpen(true)}
+          onDismiss={dismissAttentionItem}
         />
 
         <DigestCard
