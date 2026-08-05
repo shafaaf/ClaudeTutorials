@@ -106,6 +106,14 @@ The bar is *adult-life consequential*, not *on the calendar*. Include things lik
 
 Exclude routine recurring life: football fixtures, language or tutoring classes, regular prayers, standing lectures. The calendar an event lives on is a **hint, not the rule** — a vaccination may well sit on an ordinary calendar, and a routine class can sit on a calendar named "urgent". Judge the event itself.
 
+### Priority (groups 1 and 2 only)
+
+Every thread verdict also carries a `priority` of `high`, `medium`, or `low`. This is judgment, weighted toward consequence and time-sensitivity, not dollar value:
+
+- **High regardless of dollar value:** life-admin and time-sensitive items — daycare, medical, visa/immigration, a real deadline with consequences. Same bar as group 3's "adult-life consequential" test.
+- **Low by default:** routine transactional mail — subscription notices, receipts, automated confirmations — *unless* it names a concrete dollar amount above roughly $100, in which case raise it to medium or high depending on how consequential that amount is.
+- Milestones (group 3) are not prioritized this way — they're already curated to at most 5 and ordered by date.
+
 ### Resolution
 
 When a tracked thread changes, re-judge it and return `resolved` if the loose end is genuinely closed — he sent the reply that was owed, or the reply he was waiting for arrived.
@@ -120,7 +128,7 @@ Do **not** treat "the last message is from Shafaaf" as resolution on its own. Re
 
 ### Format
 
-Each item is a bold title linked to its source, plus **one sentence** naming who and what the concrete ask is. Max **10 email items** across groups 1 and 2 combined, newest activity first; max **5** calendar milestones. An empty group is a fine answer — never pad it.
+Each item is a bold title linked to its source, plus **one sentence** naming who and what the concrete ask is. Max **10 email items** across groups 1 and 2 combined, highest priority first and newest activity as the tiebreaker; max **5** calendar milestones. An empty group is a fine answer — never pad it.
 
 ### How the incremental part works (implementation)
 
@@ -160,7 +168,7 @@ The UI reports what happened — e.g. *"tech, markets updated · 2 unchanged (2 
 
 ## Daily Todos
 
-**Static content — never generated, never reworded.** Six fixed items, persisted in `localStorage` under `dashboard-todos-YYYY-MM-DD` (America/Toronto), so they reset automatically at midnight. The `data-todo-id` values (`face-routine`, `supplements`, `hair-routine`, `five-daily-prayers`, `creatine`, `protein-shake`) are what saved state is keyed on — renaming one silently discards it. Adding a habit is a deliberate one-time edit; ask first.
+**Static content — never generated, never reworded.** Six fixed items, persisted in `localStorage` under `dashboard-todos-YYYY-MM-DD` (America/Toronto), so they reset automatically at 6am Toronto time (not midnight — the key is computed from the instant 6h earlier). The `data-todo-id` values (`face-routine`, `supplements`, `hair-routine`, `five-daily-prayers`, `football-dribbling`, `protein-shake`) are what saved state is keyed on — renaming one silently discards it. Adding a habit is a deliberate one-time edit; ask first.
 
 ## Setup
 
@@ -191,6 +199,8 @@ cd server && npm run refresh:calendar   # or refresh:attention, refresh:stories,
 - `POST /api/refresh/attention` — incremental email tracker + milestones
 - `POST /api/refresh/stories` — news + markets
 - `POST /api/tasks`, `PATCH /api/tasks/:id`, `DELETE /api/tasks/:id` — manual tasks
+- `POST /api/attention/threads/:threadId/dismiss` — manually dismiss a tracked thread (writes `resolved` with `why: 'user_dismissed'`, same ledger the automatic paths use)
+- `POST /api/attention/milestones/dismiss` — body `{ href }`, manually dismiss a calendar milestone
 
 **The three refreshes are independent and safe to run at the same time.** Each does its slow work first, then patches only the keys it owns through `cache.update()`, which serialises the read-modify-write. A plain load/modify/save would let a slower refresh overwrite a faster one's result — that was a real bug, and there is a scripted test for it.
 
