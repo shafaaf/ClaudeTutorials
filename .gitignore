@@ -1,0 +1,18 @@
+# Secrets — never commit. Holds Google OAuth refresh tokens and API keys.
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Dashboard runtime state (regenerated; not source)
+projects/personal-assistant/projects/dashboard/server/cache/
+projects/personal-assistant/projects/dashboard/server/logs/
+
+# macOS
+.DS_Store

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="62d8c0c5-4b1d-4315-910e-dd4f2b8529c3" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/brief.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/.env.example" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/SETUP.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/auth.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/cache.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/cli.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/fetch/calendar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/fetch/gmail.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/fetch/markets.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/fetch/news.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/lib/google.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/lib/time.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/llm.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/refresh.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/server/test/concurrency.test.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/App.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/components/AddTaskModal.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/components/Cards.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/components/Clock.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/components/Digest.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/components/RefreshBar.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/components/icons.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/hooks/useTodos.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/main.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/styles/app.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/src/styles/base.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/projects/dashboard/web/vite.config.js" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="73" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.000000381979884" />
+      <entry key="MS500" value="1.0520484856800343" />
+      <entry key="S2" value="1.4776414681912187" />
+      <entry key="S5" value="1.7441162861372956" />
+      <entry key="S10" value="1.862621751486302" />
+      <entry key="S30" value="1.951933918793702" />
+      <entry key="S60" value="1.9756710095076628" />
+      <entry key="M2" value="1.9877606033385127" />
+      <entry key="M5" value="1.995086146710122" />
+      <entry key="M10" value="1.997540047672334" />
+      <entry key="M15" value="1.9983593586714452" />
+      <entry key="M30" value="1.9991793425964355" />
+      <entry key="H1" value="1.999589587078835" />
+      <entry key="H2" value="1.99979477248025" />
+      <entry key="H4" value="1.9998973809747929" />
+      <entry key="D1" value="1.99998289609779" />
+      <entry key="W1" value="1.9999975565674877" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9726552845870736" />
+      <entry key="MS500" value="1.0452359434454792" />
+      <entry key="S2" value="1.4732857265762884" />
+      <entry key="S5" value="1.741707421286627" />
+      <entry key="S10" value="1.8612689392724822" />
+      <entry key="S30" value="1.9514456875663564" />
+      <entry key="S60" value="1.9754219367733854" />
+      <entry key="M2" value="1.9876348045165757" />
+      <entry key="M5" value="1.995035521181555" />
+      <entry key="M10" value="1.9975146836553312" />
+      <entry key="M15" value="1.9983424379184942" />
+      <entry key="M30" value="1.999170876511115" />
+      <entry key="H1" value="1.9995853526080807" />
+      <entry key="H2" value="1.9997926548877392" />
+      <entry key="H4" value="1.9998963220892403" />
+      <entry key="D1" value="1.999982719604461" />
+      <entry key="W1" value="1.9999975313538512" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3HD6JCfh2uQx0nH2WTSD3r7rHmX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/shafaafhossain/Desktop/ClaudeTutorials/projects/personal-assistant&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.337" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.337" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="62d8c0c5-4b1d-4315-910e-dd4f2b8529c3" name="Changes" comment="" />
+      <created>1785390217868</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1785390217868</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
